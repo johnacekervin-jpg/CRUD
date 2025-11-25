@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Employee List</h2>
+<a href="{{ url_for('cruds.add_employee') }}" class="btn btn-primary mb-3">Add employee</a>
+<table class="table table-bordered">
+    <thead>
+        <th>Employee name</th><th>Membership</th><th>Rate</th><th>Hours</th><th>Salary</th><th>Action</th>
+    </thead>
+    <tbody>
+        {% for employee in employee %}
+        <tr >
+            <td>{{ employee.id }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.membership }}</td>
+            <td>{{ employee.rate }}</td>
+            <td>{{ employee.hours }}</td>
+            <td>
+                <a href="{{ url_for('cruds.edit_employee', id=employee.id) }}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{{ url_for('cruds.delete_employee', id=employee.id) }}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

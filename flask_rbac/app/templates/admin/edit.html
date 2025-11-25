@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Employee</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label>employee name</label>
+        <input type="text" name="name" class="form-control" value="{{ employee.name }}" required>
+    </div>
+    <div class="mb-3">
+        <label>membership</label>
+        <input type="text" name="membership" class="form-control" value="{{ employee.membership }}" required>
+    </div>
+    <div class="mb-3">
+        <label>rate</label>
+        <input type="number" name="rate" class="form-control" value="{{ employee.rate }}" required>
+    </div>
+    <div class="mb-3">
+        <label>hours</label>
+        <input type="number" name="hours" class="form-control" value="{{ employee.hours }}" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
+{% endblock %}
